@@ -12,7 +12,7 @@ Bám đúng cây thư mục trong đề (câu 1), script để trong `Ngonngu/sh
 dữ liệu CSV để trong `dulieu` (câu 2):
 
 ```
-vangaphua_2400796
+.
 ├── dulieu
 │   ├── nhanvien
 │   ├── luong
@@ -23,6 +23,7 @@ vangaphua_2400796
 │   └── luong.csv
 └── Ngonngu
     ├── shell
+    │   ├── cau1_tao_cay.sh
     │   └── thunhap.sh
     └── python
         └── songuyento.py
@@ -30,7 +31,7 @@ vangaphua_2400796
 
 ## Câu 1 (2đ) - Tạo cây thư mục
 
-Script: [`cau1_tao_cay.sh`](cau1_tao_cay.sh)
+Script: [`Ngonngu/shell/cau1_tao_cay.sh`](Ngonngu/shell/cau1_tao_cay.sh)
 
 ```bash
 SV_DIR="$HOME/vangaphua_2400796"
@@ -43,8 +44,6 @@ mkdir -p "$SV_DIR"/Ngonngu/{shell,python}
 Tạo `dulieu/nhanvien.csv` với 4 trường: Họ tên, Phòng ban, Lương, Thưởng.
 
 ```bash
-cd vangaphua_2400796
-
 # Lấy cột Họ tên (1) và Lương (3)
 cut -d',' -f1,3 dulieu/nhanvien.csv > dulieu/luong.csv
 
@@ -66,11 +65,11 @@ cut -d',' -f1,3 dulieu/nhanvien.csv > dulieu/luong.csv
 
 ## Câu 4 (2đ) - thunhap.sh
 
-Script: [`vangaphua_2400796/Ngonngu/shell/thunhap.sh`](vangaphua_2400796/Ngonngu/shell/thunhap.sh)
+Script: [`Ngonngu/shell/thunhap.sh`](Ngonngu/shell/thunhap.sh)
 - tính tổng tiền (Lương + Thưởng) cho từng nhân viên.
 
 ```bash
-./vangaphua_2400796/Ngonngu/shell/thunhap.sh
+./Ngonngu/shell/thunhap.sh
 # Nguyễn Văn An            14000000 VNĐ
 # Trần Thị Bình          18000000 VNĐ
 # Lê Hoàng Cường         20500000 VNĐ
@@ -79,10 +78,10 @@ Script: [`vangaphua_2400796/Ngonngu/shell/thunhap.sh`](vangaphua_2400796/Ngonngu
 
 ## Câu 5 (2đ) - songuyento.py
 
-Script: [`vangaphua_2400796/Ngonngu/python/songuyento.py`](vangaphua_2400796/Ngonngu/python/songuyento.py)
+Script: [`Ngonngu/python/songuyento.py`](Ngonngu/python/songuyento.py)
 - nhập số nguyên và kiểm tra số nguyên tố.
 
 ```bash
-echo 97 | python3 vangaphua_2400796/Ngonngu/python/songuyento.py   # 97 là số nguyên tố
-echo 1  | python3 vangaphua_2400796/Ngonngu/python/songuyento.py   # 1 không phải là số nguyên tố
+echo 97 | python3 Ngonngu/python/songuyento.py   # 97 là số nguyên tố
+echo 1  | python3 Ngonngu/python/songuyento.py   # 1 không phải là số nguyên tố
 ```
