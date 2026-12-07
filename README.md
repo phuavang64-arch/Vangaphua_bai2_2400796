@@ -8,8 +8,8 @@
 
 ## Cấu trúc bài làm
 
-Bám đúng cây thư mục trong đề (câu 1), script để trong `Ngonngu/shell` và `Ngonngu/python`,
-dữ liệu CSV để trong `dulieu` (câu 2):
+Đúng cây thư mục của đề (câu 1). Hai thư mục rỗng `nhanvien`, `luong` có file `.gitkeep`
+để GitHub hiển thị được thư mục (git không lưu thư mục rỗng).
 
 ```
 .
@@ -39,34 +39,49 @@ mkdir -p "$SV_DIR"/dulieu/{nhanvien,luong}
 mkdir -p "$SV_DIR"/Ngonngu/{shell,python}
 ```
 
-## Câu 2 (2đ) - Xử lý nhanvien.csv
+## Câu 2 (2đ)
 
-Tạo `dulieu/nhanvien.csv` với 4 trường: Họ tên, Phòng ban, Lương, Thưởng.
+Tạo file `dulieu/nhanvien.csv`:
 
-```bash
-# Lấy cột Họ tên (1) và Lương (3)
-cut -d',' -f1,3 dulieu/nhanvien.csv > dulieu/luong.csv
-
-# Lấy 2 dòng đầu tiên của dữ liệu (giữ lại dòng tiêu đề)
-{ head -n 1 dulieu/nhanvien.csv; sed -n '2,3p' dulieu/nhanvien.csv; } > dulieu/nhanvien_top.csv
+```
+Họ tên,Phòng ban,Lương,Thưởng
+Nguyễn Văn An,Kế toán,12000000,2000000
+Trần Thị Bình,Kinh doanh,15000000,3000000
+Lê Hoàng Cường,Kỹ thuật,18000000,2500000
+Phạm Minh Dũng,Nhân sự,10000000,1000000
 ```
 
-> Cách đơn giản đúng nguyên văn đề: `head -n 2 dulieu/nhanvien.csv > dulieu/nhanvien_top.csv`
-
-## Câu 3 (2đ) - Ghép file CSV
+Lấy cột Họ tên và Lương, lưu vào `luong.csv`:
 
 ```bash
-# Cách đơn giản:
-# cat dulieu/nhanvien.csv dulieu/nhanvien1.csv > dulieu/nhanvien_full.csv
+cut -d',' -f1,3 dulieu/nhanvien.csv > dulieu/luong.csv
+```
 
-# Cách tốt hơn: giữ 1 dòng tiêu đề duy nhất
-{ head -n 1 dulieu/nhanvien.csv; tail -n +2 dulieu/nhanvien.csv; tail -n +2 dulieu/nhanvien1.csv; } > dulieu/nhanvien_full.csv
+Lấy 2 dòng đầu lưu vào `nhanvien_top.csv`:
+
+```bash
+head -n 2 dulieu/nhanvien.csv > dulieu/nhanvien_top.csv
+```
+
+## Câu 3 (2đ) - Ghép file
+
+Tạo file `dulieu/nhanvien1.csv`:
+
+```
+Họ tên,Phòng ban,Lương,Thưởng
+Vũ Thị Em,Kinh doanh,13000000,1500000
+Đỗ Quang Huy,Kỹ thuật,16000000,2000000
+```
+
+Ghép với `nhanvien.csv` thành `nhanvien_full.csv`:
+
+```bash
+cat dulieu/nhanvien.csv dulieu/nhanvien1.csv > dulieu/nhanvien_full.csv
 ```
 
 ## Câu 4 (2đ) - thunhap.sh
 
-Script: [`Ngonngu/shell/thunhap.sh`](Ngonngu/shell/thunhap.sh)
-- tính tổng tiền (Lương + Thưởng) cho từng nhân viên.
+Script: [`Ngonngu/shell/thunhap.sh`](Ngonngu/shell/thunhap.sh) - tính tổng tiền (Lương + Thưởng) cho từng nhân viên.
 
 ```bash
 ./Ngonngu/shell/thunhap.sh
@@ -78,8 +93,7 @@ Script: [`Ngonngu/shell/thunhap.sh`](Ngonngu/shell/thunhap.sh)
 
 ## Câu 5 (2đ) - songuyento.py
 
-Script: [`Ngonngu/python/songuyento.py`](Ngonngu/python/songuyento.py)
-- nhập số nguyên và kiểm tra số nguyên tố.
+Script: [`Ngonngu/python/songuyento.py`](Ngonngu/python/songuyento.py) - nhập số nguyên và kiểm tra số nguyên tố.
 
 ```bash
 echo 97 | python3 Ngonngu/python/songuyento.py   # 97 là số nguyên tố
