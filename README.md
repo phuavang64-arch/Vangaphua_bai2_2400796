@@ -1,10 +1,7 @@
 # ĐỀ 2 - Thực hành Ubuntu, Shell và Python
 
-- **Sinh viên:** vangaphua
+- **Sinh viên:** Vàng A Phùa
 - **MSSV:** 2400796
-
-> Ghi chú: bài được chạy thử trên macOS (zsh) nhưng toàn bộ lệnh là lệnh chuẩn của
-> Linux/Ubuntu (bash) nên chạy được nguyên vẹn trên Ubuntu.
 
 ## Cấu trúc bài làm
 
